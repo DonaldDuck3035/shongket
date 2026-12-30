@@ -15,10 +15,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 64,
-          background: "#151414",
-          color: "#f0e3de",
+          background: "#0b0e14",
+          color: "#d1d4dc",
           fontFamily: "system-ui, sans-serif",
-          border: "2px solid rgba(240,227,222,0.18)",
+          border: "2px solid #242938",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -26,9 +26,9 @@ export default function OpenGraphImage() {
             style={{
               width: 48,
               height: 48,
-              borderRadius: 8,
-              background: "#ff5e1f",
-              color: "#fffbf5",
+              borderRadius: 10,
+              background: "#2962ff",
+              color: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -38,21 +38,21 @@ export default function OpenGraphImage() {
           >
             S
           </div>
-          <div style={{ fontSize: 30, fontWeight: 600 }}>Shongket (সংকেত)</div>
+          <div style={{ fontSize: 30, fontWeight: 600, color: "#f3f6fb" }}>Shongket (সংকেত)</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 64, fontWeight: 600, lineHeight: 1.02, color: "#fffbf5" }}>
-            Institutional intelligence for the Dhaka Stock Exchange.
+          <div style={{ fontSize: 62, fontWeight: 600, lineHeight: 1.05, color: "#f3f6fb" }}>
+            Institutional equity terminal for the Dhaka Stock Exchange.
           </div>
-          <div style={{ fontSize: 26, color: "#a3a3a3" }}>
+          <div style={{ fontSize: 26, color: "#787b86" }}>
             Forensic Fundamentals · Bonus-Adjusted Total Returns · Block Scanner · 2026–27 NBR Tax
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#ff5e1f" }}>
-          <span>shongket.vercel.app</span>
-          <span>DSE · Asia/Dhaka (UTC+6)</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#5b9cf6" }}>
+          <span>shongket-bay.vercel.app</span>
+          <span style={{ color: "#089981" }}>DSE · Asia/Dhaka (UTC+6)</span>
         </div>
       </div>
     ),

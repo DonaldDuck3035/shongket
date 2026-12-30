@@ -10,20 +10,20 @@ import { formatPct } from "@/lib/utils";
 export function LiveTickerTape({ securities }: { securities: DseSecurity[] }) {
   const doubled = [...securities.slice(0, 14), ...securities.slice(0, 14)];
   return (
-    <div className="w-full overflow-hidden border-y border-dashed border-[var(--border-100)] bg-[var(--bg-200)] py-2.5">
-      <div className="cf-marquee-track gap-6 px-4 font-mono text-xs tabular-nums">
+    <div className="w-full overflow-hidden border-b border-[var(--border-100)] bg-[var(--bg-200)] py-2">
+      <div className="ticker-tape-track gap-6 px-4 font-mono text-xs tabular-nums">
         {doubled.map((sec, idx) => (
           <Link
             key={`${sec.ticker}-${idx}`}
             href={`/company/${sec.ticker}`}
-            className="inline-flex shrink-0 items-center gap-2 text-[var(--fg-100)] hover:text-[var(--accent-100)]"
+            className="inline-flex shrink-0 items-center gap-2 text-[var(--fg-100)] hover:text-[var(--accent-200)]"
           >
             <span className="font-semibold text-[var(--fg-200)]">{sec.ticker}</span>
             <span>৳{sec.ltp.toFixed(1)}</span>
             <span className={sec.changePct >= 0 ? "text-[var(--delta-up)]" : "text-[var(--delta-down)]"}>
               {formatPct(sec.changePct)}
             </span>
-            <span className="text-[var(--border-200)]">|</span>
+            <span className="text-[var(--border-200)]">·</span>
           </Link>
         ))}
       </div>
@@ -34,9 +34,9 @@ export function LiveTickerTape({ securities }: { securities: DseSecurity[] }) {
 const API_SNIPPETS = {
   quotes: {
     label: "Quotes",
-    command: `curl -s "https://shongket.vercel.app/api/v1/quotes?sector=Bank"`,
+    command: `curl -s "https://shongket-bay.vercel.app/api/v1/quotes?sector=Bank"`,
     output: `{
-  "meta": { "source": "cached_snapshot", "isDelayed": true, "count": 3 },
+  "meta": { "source": "cached_snapshot", "isDelayed": true, "count": 4 },
   "quotes": [
     { "ticker": "BRACBANK", "ltp": 54.6, "changePct": 2.25, "peRatio": 7.36, "beneishMScore": -2.51 },
     { "ticker": "CITYBANK", "ltp": 23.4, "changePct": 1.74, "peRatio": 4.01, "beneishMScore": -2.38 }
@@ -45,7 +45,7 @@ const API_SNIPPETS = {
   },
   fundamentals: {
     label: "Fundamentals",
-    command: `curl -s "https://shongket.vercel.app/api/v1/fundamentals/SQURPHARMA"`,
+    command: `curl -s "https://shongket-bay.vercel.app/api/v1/fundamentals/SQURPHARMA"`,
     output: `{
   "ticker": "SQURPHARMA",
   "forensic": {
@@ -58,7 +58,7 @@ const API_SNIPPETS = {
   },
   blocks: {
     label: "Block Trades",
-    command: `curl -s "https://shongket.vercel.app/api/v1/block-trades"`,
+    command: `curl -s "https://shongket-bay.vercel.app/api/v1/block-trades"`,
     output: `{
   "thresholdNote": "DSE block market transactions >= Tk 5 lakh",
   "blockTrades": [
@@ -81,8 +81,8 @@ export function DeveloperCodeShowcase() {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <div className="lg:col-span-7 overflow-hidden rounded-sm border border-[var(--border-100)] bg-[var(--bg-content)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-100)] px-4 py-2.5">
+      <div className="lg:col-span-7 overflow-hidden rounded-lg border border-[var(--border-100)] bg-[var(--bg-content)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-100)] bg-[var(--bg-200)] px-4 py-2.5">
           <PillTabs
             compact
             value={tab}
@@ -96,15 +96,15 @@ export function DeveloperCodeShowcase() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-100)] px-3 py-1 font-mono text-[11px] text-[var(--fg-300)] hover:text-[var(--fg-100)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-100)] bg-[var(--bg-content)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-300)] hover:text-[var(--fg-200)] cursor-pointer"
           >
             {copied ? <Check className="h-3 w-3 text-[var(--delta-up)]" /> : <Copy className="h-3 w-3" />}
             {copied ? "Copied" : "Copy cURL"}
           </button>
         </div>
         <div className="p-4 sm:p-5 font-mono text-xs leading-relaxed">
-          <div className="text-[var(--accent-100)] break-all">$ {current.command}</div>
-          <pre className="mt-4 overflow-x-auto text-[var(--fg-100)] opacity-90">
+          <div className="text-[var(--accent-200)] break-all">$ {current.command}</div>
+          <pre className="mt-4 overflow-x-auto text-[var(--fg-100)]">
             <code>{current.output}</code>
           </pre>
         </div>
@@ -134,9 +134,9 @@ export function DeveloperCodeShowcase() {
               key={item.key}
               type="button"
               onClick={() => setTab(item.key)}
-              className={`rounded-sm border p-4 text-left transition-colors cursor-pointer ${
+              className={`rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                 active
-                  ? "border-[var(--border-200)] border-l-[3px] border-l-[var(--accent-100)] bg-[var(--bg-300)]"
+                  ? "border-[var(--accent-100)] bg-[var(--accent-soft)]"
                   : "border-[var(--border-100)] bg-[var(--bg-content)] hover:border-[var(--border-200)]"
               }`}
             >

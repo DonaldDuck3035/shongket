@@ -42,7 +42,6 @@ export function TotalReturnChart({
     const bDsex = base.dsexIndex || 1;
     const bTbill = base.tbillIndex || 1;
     const bSanchay = base.sanchaypatraIndex || 1;
-    const bCpi = base.cpiIndex || 1;
 
     return sliced.map((pt) => ({
       date: pt.date,
@@ -50,12 +49,11 @@ export function TotalReturnChart({
       dsex: (pt.dsexIndex / bDsex) * 100 - 100,
       tbill: (pt.tbillIndex / bTbill) * 100 - 100,
       sanchay: (pt.sanchaypatraIndex / bSanchay) * 100 - 100,
-      cpi: (pt.cpiIndex / bCpi) * 100 - 100,
     }));
   }, [sliced, mode]);
 
   const width = 760;
-  const height = 270;
+  const height = 280;
   const pad = { top: 20, right: 20, bottom: 28, left: 48 };
   const innerW = width - pad.left - pad.right;
   const innerH = height - pad.top - pad.bottom;
@@ -84,11 +82,18 @@ export function TotalReturnChart({
       .map((p, idx) => `${idx === 0 ? "M" : "L"}${xOf(idx).toFixed(1)},${yOf(getter(p)).toFixed(1)}`)
       .join(" ");
 
+  const primaryLine = makePath((p) => p.primary);
+  const primaryArea =
+    normalized.length > 1
+      ? `${primaryLine} L${xOf(normalized.length - 1).toFixed(1)},${(height - pad.bottom).toFixed(1)} L${xOf(0).toFixed(1)},${(height - pad.bottom).toFixed(1)} Z`
+      : "";
+
   const activePoint = hoverIdx !== null ? normalized[hoverIdx] : normalized[normalized.length - 1];
   const zeroY = yOf(0);
+  const gradId = `tvAreaGrad_${ticker}`;
 
   return (
-    <div className="rounded-sm border border-[var(--border-100)] bg-[var(--bg-content)] p-4 sm:p-5">
+    <div className="rounded-lg border border-[var(--border-100)] bg-[var(--bg-content)] p-4 sm:p-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <PillTabs<ReturnMode>
           compact
@@ -115,13 +120,13 @@ export function TotalReturnChart({
 
       {/* Benchmark Toggles + Readout */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--border-100)] py-2.5 font-mono text-xs tabular-nums">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setShowDsex((v) => !v)}
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 cursor-pointer ${
               showDsex
-                ? "border-[var(--status-blue)]/50 bg-[var(--status-blue)]/10 text-[var(--status-blue)]"
+                ? "border-[var(--fg-300)]/60 bg-[var(--bg-300)] text-[var(--fg-100)]"
                 : "border-[var(--border-100)] text-[var(--fg-300)]"
             }`}
           >
@@ -157,11 +162,11 @@ export function TotalReturnChart({
         {activePoint ? (
           <div className="flex flex-wrap items-center gap-3 text-[11px]">
             <span className="text-[var(--fg-300)]">{activePoint.date}</span>
-            <span className="text-[var(--accent-100)] font-semibold">
+            <span className="text-[var(--accent-200)] font-semibold">
               {ticker}: {formatPct(activePoint.primary)}
             </span>
             {showDsex ? (
-              <span className="text-[var(--status-blue)]">DSEX: {formatPct(activePoint.dsex)}</span>
+              <span className="text-[var(--fg-100)]">DSEX: {formatPct(activePoint.dsex)}</span>
             ) : null}
             {showTbill ? (
               <span className="text-[var(--status-amber)]">T-Bill: {formatPct(activePoint.tbill)}</span>
@@ -170,11 +175,11 @@ export function TotalReturnChart({
         ) : null}
       </div>
 
-      {/* SVG Canvas */}
+      {/* TradingView-style Area + Benchmark Line Chart */}
       <div className="mt-3 w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="h-[240px] sm:h-[270px] w-full min-w-[480px] select-none"
+          className="h-[245px] sm:h-[280px] w-full min-w-[480px] select-none"
           onMouseLeave={() => setHoverIdx(null)}
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
@@ -183,7 +188,13 @@ export function TotalReturnChart({
             setHoverIdx(Math.round(ratio * (normalized.length - 1)));
           }}
         >
-          {/* Horizontal grid ticks */}
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2962ff" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#2962ff" stopOpacity="0.0" />
+            </linearGradient>
+          </defs>
+
           {[0, 0.25, 0.5, 0.75, 1].map((t) => {
             const val = maxVal - (maxVal - minVal) * t;
             const y = pad.top + innerH * t;
@@ -195,7 +206,7 @@ export function TotalReturnChart({
                   y1={y}
                   y2={y}
                   stroke="var(--border-100)"
-                  strokeDasharray="3 4"
+                  strokeWidth="1"
                 />
                 <text
                   x={pad.left - 8}
@@ -203,7 +214,7 @@ export function TotalReturnChart({
                   textAnchor="end"
                   fill="var(--fg-300)"
                   fontSize="10"
-                  fontFamily="var(--font-geist-mono), monospace"
+                  fontFamily="var(--font-jetbrains-mono), monospace"
                 >
                   {val > 0 ? `+${val.toFixed(0)}%` : `${val.toFixed(0)}%`}
                 </text>
@@ -218,18 +229,21 @@ export function TotalReturnChart({
               y1={zeroY}
               y2={zeroY}
               stroke="var(--border-200)"
+              strokeDasharray="3 3"
               strokeWidth="1"
             />
           ) : null}
+
+          {primaryArea ? <path d={primaryArea} fill={`url(#${gradId})`} /> : null}
 
           {showDsex ? (
             <path
               d={makePath((p) => p.dsex)}
               fill="none"
-              stroke="var(--status-blue)"
+              stroke="var(--fg-300)"
               strokeWidth="1.5"
               strokeDasharray="4 3"
-              opacity="0.85"
+              opacity="0.9"
             />
           ) : null}
 
@@ -249,19 +263,18 @@ export function TotalReturnChart({
               fill="none"
               stroke="var(--delta-up)"
               strokeWidth="1.5"
-              opacity="0.8"
+              opacity="0.85"
             />
           ) : null}
 
           <path
-            d={makePath((p) => p.primary)}
+            d={primaryLine}
             fill="none"
-            stroke="var(--accent-100)"
-            strokeWidth="2.4"
+            stroke="#2962ff"
+            strokeWidth="2.3"
             strokeLinejoin="round"
           />
 
-          {/* Crosshair */}
           {hoverIdx !== null && normalized[hoverIdx] ? (
             <g>
               <line
@@ -276,14 +289,13 @@ export function TotalReturnChart({
                 cx={xOf(hoverIdx)}
                 cy={yOf(normalized[hoverIdx].primary)}
                 r="4.5"
-                fill="var(--accent-100)"
-                stroke="var(--bg-100)"
+                fill="#2962ff"
+                stroke="#ffffff"
                 strokeWidth="2"
               />
             </g>
           ) : null}
 
-          {/* X Axis Labels */}
           {[0, Math.floor(normalized.length / 2), normalized.length - 1].map((idx) => {
             const pt = normalized[idx];
             if (!pt) return null;
@@ -295,7 +307,7 @@ export function TotalReturnChart({
                 textAnchor={idx === 0 ? "start" : idx === normalized.length - 1 ? "end" : "middle"}
                 fill="var(--fg-300)"
                 fontSize="10"
-                fontFamily="var(--font-geist-mono), monospace"
+                fontFamily="var(--font-jetbrains-mono), monospace"
               >
                 {pt.date.slice(0, 7)}
               </text>

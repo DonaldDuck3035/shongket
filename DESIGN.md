@@ -1,99 +1,83 @@
-# DESIGN.md — Shongket (সংকেত) Warm Obsidian Institutional Design System
+# DESIGN.md — Shongket (সংকেত) Financial Terminal Design System
 
-Shongket carries over the **Warm Obsidian Technical Editorial** design language established in our sister Bangladesh infrastructure platform (`TraceRail`), adapted specifically for institutional Dhaka Stock Exchange (DSE) equity research, forensic fundamentals, and high-density quantitative workflows.
+Shongket’s design language is synthesized directly from the **most popular global equity research, charting, and stock market intelligence platforms**—built for high-density financial scanning, zero decorative noise, and institutional credibility across Bangladesh’s capital markets (DSE/CSE).
 
 ---
 
-## 1. Visual Direction & Anti-Cliché Rules
+## 1. Sector Benchmark Websites & Design Patterns Adopted
 
-- **Warm Obsidian, Never Cold Slate:** Dark mode (default) anchors on `#151414` charcoal canvas with `#f0e3de` warm bone typography. Light mode flips cleanly to `#ffffff` archival paper with `#262626` charcoal ink.
-- **Blueprint Precision × Guide Rails:** Content sits inside a `max-w-[1280px]` container framed by vertical `1px dashed` guide rails (`--border-100`), divided by horizontal dashed seams punctuated by crisp `8px × 8px` hollow square intersection nodes.
-- **Focal Vermilion-Orange (`#ff5e1f`):** Reserved strictly for primary CTAs, active segmented pill indicators, full-bleed hero/closing banners, the active card edge indicator (`3px`), and one accent card per bento group.
-- **No AI Slop / Forbidden Tropes:**
-  - **NO eyebrow / kicker labels** or pulsing biscuit badges above H1/H2/section headlines. Headlines stand cleanly on their own.
-  - **NO purple-on-dark** gradients or neon glows.
-  - **NO CSS gradient text** on headline keywords.
-  - **NO over-nested drop-shadowed cards**. Depth is communicated through flat `1px` hairlines, subtle halftone dot-matrix bands, and tonal surface shifts (`--bg-100` → `--bg-200` → `--bg-content` → `--bg-300`).
+| Platform | Category Leadership | Design Patterns Adopted in Shongket |
+| :--- | :--- | :--- |
+| **TradingView** (`tradingview.com`) | #1 global web charting & market scanning platform | Midnight chart canvas (`#0B0E14` / `#131722`), **Institutional Cobalt (`#2962FF` / `#5B9CF6`)** interactive accent, **Emerald-Teal (`#089981`)** & **Crimson (`#F23645`)** directional semantics, crisp `1px solid` hairline panels (`#242938` dark / `#E0E3EB` light), compact rectangular `6px–8px` buttons, full-pill filter chips. |
+| **Koyfin** (`koyfin.com`) | Leading modern "Bloomberg Lite" equity & macro terminal | Multi-panel research grid density, persistent top index/macro ribbon, instant `⌘K` symbol command bar, muted slate column headers (`#787B86`), strict `tabular-nums` alignment across financial statements and peer comps. |
+| **Yahoo Finance** (`finance.yahoo.com`) | Highest-traffic global retail stock portal | **Data-first homepage** (live indices, watchlist movers, filings, and sector pulse immediately above the fold—zero loud marketing billboards), scannable quote header with explicit after-hours/delayed session status. |
+| **Bloomberg** (`bloomberg.com` / Terminal Web) | Institutional gold standard | Strict color discipline (**spend green and red exclusively on market direction & risk flags**), high-contrast CVD-safe delta readability, zero drop shadows in light mode, disciplined editorial typography for regulatory disclosures. |
+| **Finviz** (`finviz.com`) | Gold standard for breadth visualization & stock screening | High-signal visual sector topology/heatmap encoding turnover + free-float size + momentum, compact single-row filter bars positioned tightly above sortable dense tables. |
+| **Simply Wall St & Screener.in** | Retail fundamental & South Asian financial analysis leaders | Clear forensic health diagnostics (Beneish M-Score, cash conversion vs. EPS, audit opinion flags, Bank CAMELS), clean 5-year standardized statement tables, effortless dark/light mode parity. |
 
 ---
 
 ## 2. Semantic Color Tokens (`src/app/globals.css`)
 
-### Brand & Focal
+### Primary Brand & Directional Semantics (Shared Across Dark & Light)
+| Token | Value | Strict Usage Rule |
+| :--- | :--- | :--- |
+| `--accent-100` | `#2962ff` | Primary action buttons, active tabs, selected ticker links, focus rings, primary chart line |
+| `--accent-200` | `#5b9cf6` (dark) / `#1e53e5` (light) | Hover accent & high-contrast interactive blue on dark panels |
+| `--accent-soft` | `rgba(41, 98, 255, 0.14)` | Subtle active row tint & active chip background |
+| `--light-foreground` | `#ffffff` | Ink on primary cobalt buttons |
+| `--delta-up` | `#089981` | **Direction & health only:** price gains, positive OCF, clean unqualified audits, accumulation |
+| `--delta-down` | `#f23645` | **Direction & risk only:** price losses, Z-category risk, qualified audits, failed payments |
+| `--status-amber` | `#f59e0b` | Delayed feed notices (`≥15m`), Spot Market, Emphasis-of-Matter, dunning grace |
+| `--status-blue` | `#5b9cf6` | Benchmark overlays (`DSEX`), informational filings, institutional metadata |
+
+### Dark Theme (Default — Midnight Terminal: `:root, [data-theme="dark"]`)
 | Token | Value | Role |
 | :--- | :--- | :--- |
-| `--accent-100` | `#ff5e1f` | Primary CTA fill, active pill, hero banner |
-| `--accent-200` | `#ff7038` | Hover accent |
-| `--light-foreground` | `#fffbf5` | Ink on orange & inverted pills |
-| `--accent-glow` | `oklch(81.5% 0.197 76)` | Warm amber radial bloom inside orange banners |
+| `--bg-100` | `#0b0e14` | Primary terminal page canvas |
+| `--bg-200` | `#0f131c` | Top market tape, sidebar, table headers, secondary bands |
+| `--bg-content` | `#131722` | Signature TradingView chart & data card surface |
+| `--bg-300` | `#1c2230` | Elevated controls, active hover row, theme toggle surface |
+| `--fg-100` | `#d1d4dc` | Primary data & body text |
+| `--fg-200` | `#f3f6fb` | High-contrast display numbers, ticker symbols, headings |
+| `--fg-300` | `#787b86` | Secondary labels, timestamps, column metadata |
+| `--border-100` | `#242938` | Crisp `1px solid` panel dividers & table rules |
+| `--border-200` | `#363c4e` | Active borders & focused control outlines |
 
-### Dark Theme (Default: `:root, [data-theme="dark"]`)
+### Light Theme (Clinical Research Paper: `[data-theme="light"]`)
 | Token | Value | Role |
 | :--- | :--- | :--- |
-| `--bg-100` | `#151414` | Primary canvas |
-| `--bg-200` | `#191817` | Secondary section bands |
-| `--bg-content` | `#1a1a1a` | Code panels, terminal cards, inner frames |
-| `--bg-300` | `#2a2927` | Active toggle surface, row hover |
-| `--fg-100` | `#f0e3de` | Primary copy (warm bone) |
-| `--fg-200` | `#fffbf5` | High-contrast display headings & key figures |
-| `--fg-300` | `#a3a3a3` | Muted labels (`>= 6.1:1` on `#151414`) |
-| `--border-100` | `rgba(240, 227, 222, 0.14)` | Dashed guide rails & hairlines |
-| `--border-200` | `rgba(240, 227, 222, 0.36)` | Corner nodes & active borders |
-
-### Light Theme (`[data-theme="light"]`)
-| Token | Value | Role |
-| :--- | :--- | :--- |
-| `--bg-100` | `#ffffff` | Primary archival paper canvas |
-| `--bg-200` | `#fdfdfc` | Subtle alternate band |
-| `--bg-content` | `#f9f7f6` | Inner panels & tables |
-| `--bg-300` | `#f4f1ef` | Active toggle pill & hover surface |
-| `--fg-100` | `#262626` | Primary copy |
-| `--fg-200` | `#151414` | Display headings & figures |
-| `--fg-300` | `#666360` | Muted labels (`>= 5.8:1` on `#ffffff`) |
-| `--border-100` | `#e5e2df` | Dashed guide rails & hairlines |
-| `--border-200` | `#c4bfba` | Corner nodes & active borders |
-
-### Colorblind-Safe Financial Delta & Status Tokens
-| Token | Dark Value | Light Value | Financial Role |
-| :--- | :--- | :--- | :--- |
-| `--delta-up` | `oklch(72% 0.16 163.225)` | `oklch(48% 0.15 163.225)` | Gains, positive cash flow, clean audits, `PASS` |
-| `--delta-down` | `oklch(64% 0.22 25.331)` | `oklch(50% 0.22 25.331)` | Declines, Z-category risk, qualified audit, `FLAG` |
-| `--status-amber` | `oklch(81% 0.17 78)` | `oklch(56% 0.16 62)` | Spot market, delayed feed, past-due grace, `WARN` |
-| `--status-blue` | `oklch(70.7% 0.165 254.624)` | `oklch(52% 0.22 262.881)` | Block trades, institutional signals, benchmark overlay |
+| `--bg-100` | `#ffffff` | Primary light canvas |
+| `--bg-200` | `#f8f9fd` | Top tape, sidebar, secondary bands |
+| `--bg-content` | `#f3f5f9` | Data cards & summary blocks |
+| `--bg-300` | `#e7ebf3` | Row hover & active muted pills |
+| `--fg-100` | `#131722` | Primary text (16.5:1 contrast on `#ffffff`) |
+| `--fg-200` | `#0b0e14` | Strong headings & key figures |
+| `--fg-300` | `#5d606b` | Metadata & muted captions (`>= 5.9:1`) |
+| `--border-100` | `#e0e3eb` | Crisp `1px solid` rules |
+| `--border-200` | `#c5cad6` | Focused input & active panel borders |
 
 ---
 
-## 3. Typography & Bilingual Script Support
+## 3. Typography & Numeric Precision
 
-- **Primary Sans (`--font-geist`):** `Geist` (`400`, `500`, `600`, `700`).
-- **Technical Mono (`--font-geist-mono`):** `Geist Mono` (`400`, `500`) for tickers, prices, deltas, financial statements, API snippets, tax figures, and timestamps.
-- **Bengali Script (`--font-noto-bengali`):** `Noto Sans Bengali` (`400`, `500`, `600`) for authentic বাংলা PSI corporate disclosures and UI toggle copy.
-- **Strict Tabular Figures:** Every numeric quote, table cell, chart axis, P/E multiple, NPL%, and BDT/USD amount **must** apply `.tabular-nums` (`font-variant-numeric: tabular-nums`).
-
-| Role | Mobile | Desktop | Line Height | Tracking | Weight |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **H1 (Hero)** | `2.375rem` | `3.5rem–4rem` | `0.99` | `-0.025em` | `500` (`600` mobile) |
-| **H2 (Section)** | `1.875rem` | `3rem` | `1.02` | `-0.025em` | `500` |
-| **H3 (Sub-section)** | `1.5rem` | `2rem` | `1.08` | `-0.02em` | `500` |
-| **Table / Quote Cell** | `0.8125rem` | `0.875rem` | `1.3` | `0` | `500` (`mono tabular-nums`) |
-| **Body (`p`)** | `0.9375rem` | `1.0625rem` | `1.5` | `-0.005em` | `400` |
+- **UI & Editorial Sans (`--font-inter`):** **`Inter`** (`400`, `500`, `600`, `700`) — universal financial web standard across Koyfin, Fey, and modern equity terminals.
+- **Financial Monospace (`--font-jetbrains-mono`):** **`JetBrains Mono`** (`400`, `500`, `600`) for tickers, prices, deltas, ratios, API payloads, tax schedules, and timestamps.
+- **Bengali Script (`--font-noto-bengali`):** **`Noto Sans Bengali`** (`400`, `500`, `600`) for authentic বাংলা DSE PSI disclosures.
+- **Strict Tabular Figures:** Every numeric quote, percentage delta, financial statement cell, and chart axis enforces `font-variant-numeric: tabular-nums`.
+- **Clean Headlines:** No ALL-CAPS decorative eyebrow pills above headlines. Tight, high-signal headings (`-0.02em` tracking) paired directly with actionable data controls.
 
 ---
 
-## 4. Radii, Structural Components & Motion
+## 4. Layout, Geometry & Visual Discipline
 
-- **Radii:** Structural panels/tables `rounded-sm` (`4px`) · Hero/closing orange banners `rounded-2xl` (`16px`) · Buttons, segmented tabs, pills `rounded-full` · Guide-rail nodes `rounded-[1px]`.
-- **Guide Rails (`<GuideRail>`):** Dashed horizontal + vertical boundaries with hollow square intersection nodes.
-- **Header (`72px`):** Brand mark left · mega-menu center (`Markets`, `Intelligence`, `Developers`, `Pricing`) · live `Asia/Dhaka` session status, `⌘K` palette button, EN/বাং toggle, Login / Terminal CTA right. Collapses cleanly on scroll.
-- **Purposeful 3D & Motion:**
-  - `<DseMarketTopology3D />`: Interactive GPU-rendered Three.js monolith sector map with warm `#ff5e1f` rim lighting, Bezier liquidity pulses, pointer parallax, raycast hover HUD, `IntersectionObserver` pause, full `.dispose()` cleanup, and an automatic 2D isometric SVG fallback for WebGL-restricted or `prefers-reduced-motion` clients.
-  - Mechanical `160–220ms` `cubic-bezier(0.2, 0.8, 0.2, 1)` transitions, press feedback `active:scale-[0.98]`, and a single centerpiece conic-gradient beam frame (`.cf-beam-frame`) on featured analytics.
-  - All animations respect `@media (prefers-reduced-motion: reduce)`.
-
----
-
-## 5. Financial Data Visualization Rules
-
-- Every price quote displays an explicit freshness/source badge (`DELAYED 15M`, `LIVE DSE`, or `CACHED SNAPSHOT` + `BST` timestamp) and DSE session status (`CONTINUOUS TRADING`, `POST-CLOSE VWAP`, `WEEKEND FREEZE`).
-- Charts allow toggling **Raw Price** vs **Bonus-Adjusted** vs **Total Return (Div Reinvested)** vs **USD Real Return (NRB)** so investors never fall for bonus-share dilution illusions common on legacy BD trackers.
-- Sticky left ticker columns on all mobile-scrollable screener and 10-year financial statement tables.
+- **Max Container Width:** `max-w-[1360px]` (wider terminal viewport like TradingView & Koyfin so multi-column screener tables, 3D sector maps, and 5-year financials breathe comfortably without crowding).
+- **Crisp Solid Rules (No Dashed Rails, No Decorative Dot Matrices):** Panels and page sections separate via clean `1px solid var(--border-100)` hairlines.
+- **Geometry Scale:**
+  - Data panels, charts, tables, cards: **`rounded-lg` (`8px`)**
+  - Buttons, inputs, segmented control tracks: **`rounded-md` (`6px`)** (TradingView/Koyfin crisp action geometry)
+  - Category filter chips & status badges: **`rounded-full`**
+- **Navigation Chrome (`60px`):** Compact TradingView/Koyfin bar with logo left, prominent inline **`Search tickers, filings, or tools… ⌘K`** input, concise market links (`Markets`, `Screener`, `Disclosures`, `Blocks`, `Compare`, `API`, `Pricing`), live `Asia/Dhaka` session status, EN/বাং switcher, and Cobalt Blue primary CTA right.
+- **3D & Motion:**
+  - `<DseMarketTopology3D />`: Midnight-navy WebGL grid (`#131722`) with `#089981` gain / `#f23645` loss monolith caps, `#2962ff` cobalt inter-sector liquidity pulse arcs, raycasted hover HUD, `IntersectionObserver` pause, and automatic 2D grid fallback on `prefers-reduced-motion`.
+  - Fast mechanical `150ms` transitions; zero distracting marquee gimmicks or neon borders.

@@ -2,7 +2,7 @@
 
 An enterprise-grade Bangladesh stock market intelligence terminal built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **Three.js**, **Tailwind CSS v4**, **Zod**, **Jose**, **Vercel Blob (AES-256-GCM encrypted)**, and **Vercel Custom Metrics**.
 
-Built to carry forward our **Warm Obsidian Editorial Design System** (`DESIGN.md`) and close the core gaps between Dhaka Stock Exchange (DSE) trackers and Western platforms:
+Built on a sector-native **Financial Terminal Design System** (`DESIGN.md`) synthesized from **TradingView, Koyfin, Bloomberg, Yahoo Finance, Finviz, and Simply Wall St / Screener.in**, closing the core gaps between Dhaka Stock Exchange (DSE) trackers and Western platforms:
 
 - **Interactive 3D Sector Liquidity Topology (`Three.js`):** Real-time isometric WebGL sector monolith map with Bezier liquidity flow arcs, raycast hover HUD, `IntersectionObserver` pause, and `prefers-reduced-motion` 2D fallback.
 - **EDGAR for DSE:** Bilingual English / বাংলা structured PSI disclosures separated into Dividends, EPS, Spot-Market orders, Section 135 sponsor declarations, Audit Notices, and Z-Category flags.

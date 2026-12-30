@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Bengali } from "next/font/google";
 import { AuthProvider } from "@/components/cf/auth-provider";
 import { SiteFooter, SiteHeader } from "@/components/cf/site-chrome";
 import { ThemeProvider } from "@/components/cf/theme-provider";
 import { getAppBaseUrl } from "@/lib/env";
 import "./globals.css";
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-jetbrains-mono",
   weight: ["400", "500", "600"],
 });
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Shongket (সংকেত)",
   },
   description:
-    "Bangladesh equity research terminal closing the gap with Western platforms: structured DSE disclosures, Beneish forensic screening, bonus-adjusted total-return charts, block-trade alerts, and 2026–27 NBR tax tracking.",
+    "Bangladesh equity research terminal inspired by TradingView, Koyfin, and Bloomberg: structured DSE disclosures, Beneish forensic screening, bonus-adjusted total-return charts, block-trade alerts, and 2026–27 NBR tax tracking.",
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#151414" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
-      className={`${geist.variable} ${geistMono.variable} ${notoBengali.variable} dark`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${notoBengali.variable} dark`}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col bg-[var(--bg-100)] text-[var(--fg-100)] antialiased">

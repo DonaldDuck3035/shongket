@@ -147,7 +147,7 @@ export default function AlertsPage() {
                 onClick={() => toggleChannel(ch)}
                 className={`rounded-full border px-3 py-1 font-mono text-[11px] uppercase cursor-pointer ${
                   channels.includes(ch)
-                    ? "border-[var(--accent-100)] bg-[var(--accent-100)] text-[#fffbf5]"
+                    ? "border-[var(--accent-100)] bg-[var(--accent-100)] text-white"
                     : "border-[var(--border-100)] text-[var(--fg-300)]"
                 }`}
               >

@@ -7,7 +7,7 @@ import { ArrowUpRight, Layers, RotateCcw } from "lucide-react";
 import type { SectorSummary } from "@/lib/types";
 import { formatCrore, formatPct } from "@/lib/utils";
 
-function FallbackIsometricSvg({
+function FallbackHeatmapGrid({
   sectors,
   selected,
   onSelect,
@@ -18,7 +18,7 @@ function FallbackIsometricSvg({
 }) {
   const maxTurn = Math.max(...sectors.map((s) => s.turnoverCr), 1);
   return (
-    <div className="grid h-full w-full grid-cols-2 gap-3 p-5 sm:grid-cols-3 lg:grid-cols-4 items-end content-center">
+    <div className="grid h-full w-full grid-cols-2 gap-2.5 p-4 sm:grid-cols-3 lg:grid-cols-4 items-end content-center">
       {sectors.map((sec) => {
         const hPct = Math.max(24, Math.round((sec.turnoverCr / maxTurn) * 100));
         const up = sec.changePct >= 0;
@@ -28,16 +28,16 @@ function FallbackIsometricSvg({
             key={sec.sector}
             type="button"
             onClick={() => onSelect(sec)}
-            className={`group flex flex-col justify-between rounded-sm border p-3 text-left transition-colors cursor-pointer ${
+            className={`group flex flex-col justify-between rounded-md border p-3 text-left transition-colors cursor-pointer ${
               active
                 ? "border-[var(--accent-100)] bg-[var(--bg-300)]"
-                : "border-[var(--border-100)] bg-[var(--bg-content)] hover:border-[var(--border-200)]"
+                : "border-[var(--border-100)] bg-[var(--bg-200)] hover:border-[var(--border-200)]"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-medium text-[var(--fg-200)]">{sec.shortName}</span>
+              <span className="font-mono text-xs font-semibold text-[var(--fg-200)]">{sec.shortName}</span>
               <span
-                className={`font-mono text-[11px] tabular-nums ${
+                className={`font-mono text-[11px] font-medium tabular-nums ${
                   up ? "text-[var(--delta-up)]" : "text-[var(--delta-down)]"
                 }`}
               >
@@ -46,11 +46,11 @@ function FallbackIsometricSvg({
             </div>
             <div className="mt-3 h-10 w-full flex items-end">
               <div
-                className="w-full rounded-[2px] transition-all duration-300"
+                className="w-full rounded-[3px] transition-all duration-200"
                 style={{
                   height: `${hPct}%`,
-                  background: up ? "var(--delta-up)" : "var(--delta-down)",
-                  opacity: active ? 0.95 : 0.65,
+                  background: up ? "#089981" : "#f23645",
+                  opacity: active ? 0.95 : 0.7,
                 }}
               />
             </div>
@@ -114,20 +114,19 @@ export function DseMarketTopology3D({
     camera.position.copy(defaultCam);
     camera.lookAt(0, 0.6, 0);
 
-    // Warm editorial lighting
-    const ambient = new THREE.AmbientLight(0xf0e3de, 0.65);
+    // Cool institutional financial-terminal lighting (TradingView/Koyfin midnight + cobalt rim)
+    const ambient = new THREE.AmbientLight(0xd1d4dc, 0.72);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfffbf5, 1.45);
+    const keyLight = new THREE.DirectionalLight(0xf3f6fb, 1.45);
     keyLight.position.set(8, 12, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0xff5e1f, 18, 22);
-    rimLight.position.set(-5.5, 4.5, -4.5);
+    const rimLight = new THREE.PointLight(0x2962ff, 20, 24);
+    rimLight.position.set(-5.5, 4.8, -4.5);
     scene.add(rimLight);
 
-    // Blueprint base grid
-    const grid = new THREE.GridHelper(11, 22, 0x3f3a36, 0x2a2623);
+    const grid = new THREE.GridHelper(11, 22, 0x2a334a, 0x1a2030);
     grid.position.y = -0.02;
     scene.add(grid);
 
@@ -141,7 +140,7 @@ export function DseMarketTopology3D({
     const pickables: THREE.Mesh[] = [];
     const barCaps: { mesh: THREE.Mesh; sector: SectorSummary; baseY: number; phase: number }[] = [];
 
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0xf0e3de, transparent: true, opacity: 0.22 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x5b9cf6, transparent: true, opacity: 0.24 });
     disposables.push(edgeMat);
 
     const anchorPositions: THREE.Vector3[] = [];
@@ -149,14 +148,14 @@ export function DseMarketTopology3D({
     sectors.forEach((sec, idx) => {
       const colHeight = 0.45 + (sec.turnoverCr / maxTurnover) * 2.95;
       const footprint = 0.62 + (sec.marketCapCr / maxCap) * 0.56;
-      const isUp = sec.changePct >= 0;
-      const colorHex = sec.changePct > 0.25 ? 0x2cc59a : sec.changePct < -0.25 ? 0xe85a4f : 0xc4b5ad;
+      // Strict TradingView directional semantics: #089981 gain, #f23645 loss, #787b86 flat
+      const colorHex = sec.changePct > 0.25 ? 0x089981 : sec.changePct < -0.25 ? 0xf23645 : 0x787b86;
 
       const geo = new THREE.BoxGeometry(footprint, colHeight, footprint);
       const mat = new THREE.MeshStandardMaterial({
-        color: 0x22201e,
-        roughness: 0.45,
-        metalness: 0.35,
+        color: 0x171d2b,
+        roughness: 0.38,
+        metalness: 0.42,
       });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(sec.x, colHeight / 2, sec.z);
@@ -187,14 +186,13 @@ export function DseMarketTopology3D({
       disposables.push(capGeo, capMat);
 
       anchorPositions.push(new THREE.Vector3(sec.x, colHeight + 0.14, sec.z));
-      void isUp;
     });
 
-    // Inter-sector Bezier liquidity arcs + moving pulse spheres
+    // Inter-sector Cobalt Blue liquidity pulse arcs
     const pulseParticles: { mesh: THREE.Mesh; curve: THREE.QuadraticBezierCurve3; speed: number; offset: number }[] = [];
     const pulseGeo = new THREE.SphereGeometry(0.055, 10, 10);
-    const pulseMat = new THREE.MeshBasicMaterial({ color: 0xff5e1f });
-    const arcMat = new THREE.LineBasicMaterial({ color: 0xff5e1f, transparent: true, opacity: 0.28 });
+    const pulseMat = new THREE.MeshBasicMaterial({ color: 0x5b9cf6 });
+    const arcMat = new THREE.LineBasicMaterial({ color: 0x2962ff, transparent: true, opacity: 0.36 });
     disposables.push(pulseGeo, pulseMat, arcMat);
 
     for (let i = 0; i < Math.min(anchorPositions.length - 1, 7); i += 1) {
@@ -212,7 +210,6 @@ export function DseMarketTopology3D({
       pulseParticles.push({ mesh: pMesh, curve, speed: 0.18 + i * 0.025, offset: i * 0.17 });
     }
 
-    // Raycasting & pointer orbit interaction
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-10, -10);
     let dragging = false;
@@ -319,27 +316,27 @@ export function DseMarketTopology3D({
   }, [sectors]);
 
   return (
-    <div className="relative overflow-hidden rounded-sm border border-[var(--border-100)] bg-[var(--bg-content)]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-100)] px-4 py-2.5">
+    <div className="relative overflow-hidden rounded-lg border border-[var(--border-100)] bg-[var(--bg-content)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-100)] bg-[var(--bg-200)] px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-xs text-[var(--fg-200)]">
-          <Layers className="h-3.5 w-3.5 text-[var(--accent-100)]" />
+          <Layers className="h-3.5 w-3.5 text-[var(--accent-200)]" />
           <span>DSE Sector Liquidity Topology</span>
-          <span className="hidden sm:inline text-[var(--fg-300)]">· Drag to orbit · Hover monoliths</span>
+          <span className="hidden sm:inline text-[var(--fg-300)]">· Height: Turnover · Cap: A/D Momentum</span>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setFallback2D((v) => !v)}
-            className="rounded-full border border-[var(--border-100)] px-2.5 py-0.5 font-mono text-[10px] uppercase text-[var(--fg-300)] hover:text-[var(--fg-100)] cursor-pointer"
+            className="rounded-md border border-[var(--border-100)] bg-[var(--bg-content)] px-2.5 py-1 font-mono text-[10px] uppercase text-[var(--fg-300)] hover:text-[var(--fg-200)] cursor-pointer"
           >
-            {fallback2D ? "3D View" : "2D Grid"}
+            {fallback2D ? "3D View" : "2D Heatmap"}
           </button>
           {!fallback2D ? (
             <button
               type="button"
               onClick={() => resetRef.current?.()}
               aria-label="Reset camera"
-              className="rounded-full border border-[var(--border-100)] p-1 text-[var(--fg-300)] hover:text-[var(--fg-100)] cursor-pointer"
+              className="rounded-md border border-[var(--border-100)] bg-[var(--bg-content)] p-1 text-[var(--fg-300)] hover:text-[var(--fg-200)] cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />
             </button>
@@ -347,20 +344,20 @@ export function DseMarketTopology3D({
         </div>
       </div>
 
-      <div className={`relative w-full ${heightClass} cf-dots-subtle`}>
+      <div className={`relative w-full ${heightClass} terminal-grid-bg`}>
         {fallback2D ? (
-          <FallbackIsometricSvg sectors={sectors} selected={selected} onSelect={setSelected} />
+          <FallbackHeatmapGrid sectors={sectors} selected={selected} onSelect={setSelected} />
         ) : (
           <div ref={containerRef} className="h-full w-full" />
         )}
 
         {selected ? (
-          <div className="pointer-events-auto absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[290px] rounded-sm border border-[var(--border-200)] bg-[var(--bg-100)]/95 p-3.5 backdrop-blur-md">
+          <div className="pointer-events-auto absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[295px] rounded-md border border-[var(--border-200)] bg-[var(--bg-100)]/95 p-3.5 backdrop-blur-md">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="text-xs font-semibold text-[var(--fg-200)]">{selected.sector}</div>
                 <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[var(--fg-300)]">
-                  A/D: {selected.advances}↑ {selected.declines}↓ {selected.unchanged}–
+                  Breadth: {selected.advances}↑ {selected.declines}↓ {selected.unchanged}–
                 </div>
               </div>
               <span
@@ -384,7 +381,7 @@ export function DseMarketTopology3D({
                 <div className="text-[10px] text-[var(--fg-300)]">Leader</div>
                 <Link
                   href={`/company/${selected.topMoverTicker}`}
-                  className="inline-flex items-center gap-0.5 text-[var(--accent-100)] hover:underline"
+                  className="inline-flex items-center gap-0.5 text-[var(--accent-200)] hover:underline"
                 >
                   {selected.topMoverTicker}
                   <ArrowUpRight className="h-3 w-3" />

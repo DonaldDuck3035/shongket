@@ -38,7 +38,7 @@ export function DisclosuresClient({ disclosures }: { disclosures: PsiDisclosure[
               onClick={() => setCategory(cat)}
               className={`rounded-full border px-3 py-1 font-mono text-[11px] uppercase transition-colors cursor-pointer ${
                 category === cat
-                  ? "border-[var(--accent-100)] bg-[var(--accent-100)] text-[#fffbf5]"
+                  ? "border-[var(--accent-100)] bg-[var(--accent-100)] text-white"
                   : "border-[var(--border-100)] text-[var(--fg-300)] hover:text-[var(--fg-100)]"
               }`}
             >

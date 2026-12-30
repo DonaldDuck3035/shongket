@@ -4,8 +4,8 @@
   "description": "Institutional equity research, forensic fundamentals, total-return charts, and NBR tax intelligence for the Dhaka Stock Exchange.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#151414",
-  "theme_color": "#ff5e1f",
+  "background_color": "#0b0e14",
+  "theme_color": "#2962ff",
   "icons": [
     {
       "src": "/icon",

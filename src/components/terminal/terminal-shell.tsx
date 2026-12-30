@@ -42,9 +42,9 @@ export function TerminalShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-72px)] max-w-[1280px] flex-col border-x border-dashed border-[var(--border-100)] lg:flex-row">
-      <aside className="w-full shrink-0 border-b border-dashed border-[var(--border-100)] bg-[var(--bg-200)] p-4 lg:w-64 lg:border-b-0 lg:border-r">
-        <div className="mb-4 rounded-sm border border-[var(--border-100)] bg-[var(--bg-content)] p-3.5">
+    <div className="mx-auto flex min-h-[calc(100vh-60px)] max-w-[1360px] flex-col border-x border-[var(--border-100)] lg:flex-row">
+      <aside className="w-full shrink-0 border-b border-[var(--border-100)] bg-[var(--bg-200)] p-4 lg:w-64 lg:border-b-0 lg:border-r">
+        <div className="mb-4 rounded-lg border border-[var(--border-100)] bg-[var(--bg-content)] p-3.5">
           <div className="text-sm font-semibold text-[var(--fg-200)] truncate">
             {user?.name || "Loading session…"}
           </div>
@@ -70,10 +70,10 @@ export function TerminalShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex shrink-0 items-center gap-2.5 rounded-sm px-3 py-2 text-xs font-medium transition-colors ${
+                className={`flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-[var(--bg-300)] text-[var(--fg-200)] border-l-2 border-l-[var(--accent-100)]"
-                    : "text-[var(--fg-300)] hover:bg-[var(--bg-300)]/60 hover:text-[var(--fg-100)]"
+                    ? "bg-[var(--accent-soft)] text-[var(--accent-200)] border-l-2 border-l-[var(--accent-100)]"
+                    : "text-[var(--fg-300)] hover:bg-[var(--bg-300)] hover:text-[var(--fg-200)]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -83,7 +83,7 @@ export function TerminalShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="mt-4 border-t border-dashed border-[var(--border-100)] pt-4 hidden lg:block">
+        <div className="mt-4 border-t border-[var(--border-100)] pt-4 hidden lg:block">
           <button
             type="button"
             onClick={onLogout}

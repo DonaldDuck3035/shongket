@@ -49,7 +49,7 @@ export function CompareClient({
                 onClick={() => toggleTicker(s.ticker)}
                 className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors cursor-pointer ${
                   active
-                    ? "border-[var(--accent-100)] bg-[var(--accent-100)] text-[#fffbf5]"
+                    ? "border-[var(--accent-100)] bg-[var(--accent-100)] text-white"
                     : "border-[var(--border-100)] text-[var(--fg-300)] hover:text-[var(--fg-100)]"
                 }`}
               >
