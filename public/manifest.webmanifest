@@ -1,0 +1,16 @@
+{
+  "name": "Shongket (সংকেত) — DSE Capital Markets Intelligence",
+  "short_name": "Shongket",
+  "description": "Institutional equity research, forensic fundamentals, total-return charts, and NBR tax intelligence for the Dhaka Stock Exchange.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#151414",
+  "theme_color": "#ff5e1f",
+  "icons": [
+    {
+      "src": "/icon",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

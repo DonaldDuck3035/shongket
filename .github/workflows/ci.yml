@@ -1,0 +1,40 @@
+name: Shongket CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & Security Tests
+        run: npm test
+
+      - name: Production Build
+        run: npm run build
+        env:
+          SHONGKET_JWT_SECRET: ci-build-jwt-secret-placeholder-min-32-chars-ok
+          SHONGKET_WEBHOOK_SECRET: ci-build-webhook-secret-placeholder-min-32-chars
+          SHONGKET_DB_ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          NEXT_PUBLIC_APP_URL: https://shongket.vercel.app
